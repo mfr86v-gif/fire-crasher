@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FIRE CRASHER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf2df;color:#171717;font-family:Arial,sans-serif;padding:17px}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.screen{
+ position:fixed;inset:0;z-index:100;
+ background:#faf2df;display:flex;
+ align-items:center;justify-content:center;
+ flex-direction:column;padding:25px;
+}
+.logo{
+ width:78px;height:78px;border-radius:23px;
+ background:#ed3930;color:white;
+ display:grid;place-items:center;
+ font-size:36px;font-weight:1000;
+ border:4px solid #171717;
+ box-shadow:6px 6px #aaa;
+}
+.brand{font-size:25px;font-weight:1000;margin-top:20px}
+.sub{font-size:11px;color:#888;letter-spacing:3px;margin-top:7px}
+.loginbox{
+ width:100%;max-width:370px;
+ background:#fffdf6;border:4px solid #171717;
+ border-radius:23px;padding:24px;
+ box-shadow:7px 8px #c7c2b3;
+ margin-top:28px;
+}
+.loginbox h2{font-style:italic;margin-top:0}
+.field{
+ width:100%;padding:16px;margin:8px 0;
+ border:3px solid #171717;border-radius:12px;
+ background:white;outline:none;
+}
+.mainbtn{
+ width:100%;padding:17px;
+ background:#ed3930;color:white;
+ border:3px solid #171717;border-radius:14px;
+ font-weight:1000;box-shadow:4px 5px #aaa;
+ margin-top:12px;
+}
+.loginerror{color:#e63830;font-size:12px;margin-top:10px}
+#loading{z-index:110}
+.loadbar{
+ width:220px;height:11px;border:2px solid #171717;
+ border-radius:20px;overflow:hidden;margin-top:20px;
+}
+.loadfill{height:100%;width:0;background:#ed3930}
+#loadpercent{font-size:12px;margin-top:10px;color:#777}
+
+#app{max-width:550px;margin:auto}
+.top{
+ background:#f0e7c9;border:1.5px solid #b9b097;
+ border-radius:22px;padding:19px;
+ display:flex;align-items:center;
+ justify-content:space-between;margin:10px 0 28px;
+}
+.top small{display:block;color:#777;margin-top:5px}
+.red{color:#e63830;font-weight:1000}
+.switch{width:50px;height:27px;accent-color:#ed3930}
+.panel{
+ background:#fffdf6;border:4px solid #171717;
+ border-radius:22px;padding:21px 17px;
+ margin-bottom:22px;box-shadow:7px 8px #c7c2b3;
+}
+.heading{
+ display:flex;align-items:center;gap:12px;
+ font-size:19px;font-weight:1000;
+ font-style:italic;margin-bottom:20px;
+}
+.circle{
+ width:45px;height:45px;border-radius:50%;
+ background:#ed3930;color:white;
+ border:3px solid #171717;
+ display:grid;place-items:center;
+ box-shadow:4px 4px #aaa;font-size:21px;
+}
+.inputbox{
+ display:flex;gap:12px;align-items:center;
+ border:4px solid #171717;border-radius:15px;
+ padding:17px;background:white;box-shadow:4px 5px #aaa;
+}
+.inputbox input{
+ border:0;outline:0;width:100%;
+ background:transparent;font-size:16px;
+}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ min-height:140px;padding:14px;
+ background:#fffdf6;border:3px solid #171717;
+ border-radius:18px;box-shadow:4px 4px #aaa;
+ display:flex;flex-direction:column;
+ justify-content:space-between;text-align:left;
+}
+.card.selected{background:#ffda3d}
+.card .symbol{font-size:27px}
+.card strong{font-size:15px;font-style:italic}
+.card small{background:#f2e8c8;padding:7px;border-radius:8px;width:max-content}
+.check{align-self:flex-end;color:#168b50;font-weight:bold}
+.sender{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sender button{
+ background:#f9f2df;border:3px solid #171717;
+ border-radius:17px;padding:22px 5px;
+ box-shadow:4px 5px #aaa;
+}
+.sender button.active{background:#ffda3d}
+.sender small{display:block;margin-top:8px;color:#168b50}
+.nodeinfo{font-size:12px;color:#777;margin-top:20px}
+.send{
+ width:100%;background:#ed3930;color:white;
+ border:4px solid #171717;border-radius:19px;
+ padding:20px;font-size:23px;font-weight:1000;
+ box-shadow:6px 7px #aaa;margin:10px 0 22px;
+}
+#result{
+ display:none;background:#fffdf6;
+ border:3px solid #171717;border-radius:17px;
+ padding:17px;box-shadow:4px 5px #aaa;
+}
+.progress{height:10px;background:#ddd;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;width:0;background:#ed3930;transition:.15s}
+.note{font-size:11px;color:#168b50;font-weight:bold;margin-top:9px}
+#countdown{
+ position:fixed;inset:0;z-index:90;
+ background:#171717ee;color:white;
+ display:none;align-items:center;justify-content:center;
+ flex-direction:column;
+}
+#countNumber{font-size:100px;font-weight:1000;color:#ffda3d}
+#bubble{
+ display:none;position:fixed;right:15px;top:45%;
+ background:#ed3930;color:white;border:3px solid #222;
+ border-radius:50%;width:55px;height:55px;
+ place-items:center;z-index:10;
+}
+.footer{text-align:center;color:#a99e8b;margin:35px 0}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="screen" id="login">
+ <div class="logo">FC</div>
+ <div class="brand">FIRE CRASHER</div>
+ <div class="sub">CONTROL PANEL</div>
+
+ <div class="loginbox">
+  <h2>LOGIN ACCESS</h2>
+  <input class="field" id="username" placeholder="Username" autocomplete="off">
+  <input class="field" id="password" type="password" placeholder="Password">
+  <button class="mainbtn" id="loginBtn">LOGIN →</button>
+  <div class="loginerror" id="loginError"></div>
+ </div>
+</div>
+
+<!-- LOADING -->
+<div class="screen hidden" id="loading">
+ <div class="logo">FC</div>
+ <div class="brand">FIRE CRASHER</div>
+ <p>INITIALIZING SYSTEM...</p>
+ <div class="loadbar"><div class="loadfill" id="loadfill"></div></div>
+ <div id="loadpercent">0%</div>
+</div>
+
+<!-- COUNTDOWN -->
+<div id="countdown">
+ <div style="letter-spacing:4px">PROCESSING</div>
+ <div id="countNumber">3</div>
+ <div style="font-size:12px;color:#aaa">PLEASE WAIT...</div>
+</div>
+
+<div id="bubble">FC</div>
+
+<!-- MAIN APP -->
+<main id="app" class="hidden">
+
+<div class="top">
+ <div>
+  <b>🔴 Bubble Effect</b>
+  <small id="bubbleText">Nonaktif</small>
+ </div>
+ <b class="red">FIRE CRASHER</b>
+ <input type="checkbox" class="switch" id="bubbleSwitch">
+</div>
+
+<section class="panel">
+ <div class="heading">
+  <div class="circle">▣</div>
+  NOMOR TARGET
+ </div>
+
+ <div class="inputbox">
+  🌐
+  <input id="target" inputmode="numeric"
+  maxlength="20" placeholder="Minimal 12 angka">
+ </div>
+
+ <div id="numberError"
+ style="display:none;color:#e63830;font-size:12px;margin-top:12px">
+ nomor tidak valid sepuhh🙂‍↕️ harap isi yang valid
+ </div>
+
+ <div class="heading" style="margin-top:32px">
+  <div class="circle">✹</div>
+  PILIH FITUR
+ </div>
+
+ <div class="cards">
+  <button class="card selected" data-name="DELAY">
+   <span class="check">✓</span>
+   <span class="symbol">⏱️</span>
+   <strong>DELAY</strong><small>delay</small>
+  </button>
+
+  <button class="card" data-name="FC HARD">
+   <span class="symbol">⚡</span>
+   <strong>FC HARD</strong><small>fchard</small>
+  </button>
+
+  <button class="card" data-name="FC IOS">
+   <span class="symbol">🍎</span>
+   <strong>FC IOS</strong><small>fcios</small>
+  </button>
+
+  <button class="card" data-name="FREEZE STUCK">
+   <span class="symbol">❄️</span>
+   <strong>FREEZE STUCK</strong><small>freezestuck</small>
+  </button>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="heading">
+  <div class="circle">⇄</div>
+  PILIH SENDER
+ </div>
+
+ <div class="sender">
+  <button class="active" data-sender="Pribadi">
+   👤<br>Pribadi<small>0 NODE</small>
+  </button>
+  <button data-sender="Global">
+   🌐<br>Global<small id="globalCount">25 NODE</small>
+  </button>
+ </div>
+
+ <p class="nodeinfo" id="nodeInfo">
+  Pribadi: 0 NODE | Global: 25 NODE
+ </p>
+</section>
+
+<button class="send" id="send">➤ KIRIM</button>
+
+<div id="result">
+ <b id="resultTitle">SELESAI</b>
+ <p id="resultText" style="font-size:13px;color:#777"></p>
+ <div class="progress"><div id="progress"></div></div>
+ <p id="resultPercent" style="font-size:12px">0%</p>
+ <div class="note">TELAH TERKIRIM KING🕊</div>
+ <p style="font-size:10px;color:#999">
+  STATUS DEMO LOKAL — TIDAK ADA PESAN WHATSAPP DIKIRIM.
+ </p>
+</div>
+
+<div class="footer">
+ <b style="letter-spacing:4px">FIRE CRASHER</b>
+ <p style="font-size:10px">© 2026 FIRE CRASHER</p>
+</div>
+
+</main>
+
+<script>
+// LOGIN DEMO
+const loginBtn=document.getElementById("loginBtn");
+
+loginBtn.onclick=()=>{
+ const user=document.getElementById("username").value.trim();
+ const pass=document.getElementById("password").value;
+
+ if(user==="TAZ" && pass==="99"){
+  document.getElementById("login").classList.add("hidden");
+  startLoading();
+ }else{
+  document.getElementById("loginError").textContent=
+   "Username atau password salah!";
+ }
+};
+
+function startLoading(){
+ const screen=document.getElementById("loading");
+ screen.classList.remove("hidden");
+
+ let value=0;
+ const timer=setInterval(()=>{
+  value+=2;
+  document.getElementById("loadfill").style.width=value+"%";
+  document.getElementById("loadpercent").textContent=value+"%";
+
+  if(value>=100){
+   clearInterval(timer);
+   setTimeout(()=>{
+    screen.classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+   },300);
+  }
+ },30);
+}
+
+// BUBBLE
+document.getElementById("bubbleSwitch").onchange=e=>{
+ const active=e.target.checked;
+ document.getElementById("bubble").style.display=active?"grid":"none";
+ document.getElementById("bubbleText").textContent=active?"Aktif":"Nonaktif";
+};
+
+// FITUR
+let selected="DELAY";
+document.querySelectorAll(".card").forEach(card=>{
+ card.onclick=()=>{
+  document.querySelectorAll(".card").forEach(c=>{
+   c.classList.remove("selected");
+   c.querySelector(".check")?.remove();
+  });
+  card.classList.add("selected");
+  const mark=document.createElement("span");
+  mark.className="check";
+  mark.textContent="✓";
+  card.prepend(mark);
+  selected=card.dataset.name;
+ };
+});
+
+// NODE
+let globalNodes=25;
+let sender="Pribadi";
+let busy=false;
+
+function updateNodes(){
+ document.getElementById("globalCount").textContent=
+ globalNodes>0?globalNodes+" NODE":"HABIS";
+
+ document.getElementById("nodeInfo").textContent=
+ "Pribadi: 0 NODE | Global: "+globalNodes+" NODE";
+}
+
+// SENDER
+document.querySelectorAll(".sender button").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll(".sender button").forEach(b=>{
+   b.classList.remove("active");
+   b.querySelector("small").textContent=
+   b.dataset.sender==="Pribadi"?"0 NODE":globalNodes+" NODE";
+  });
+  btn.classList.add("active");
+  sender=btn.dataset.sender;
+  btn.querySelector("small").textContent=
+  sender==="Pribadi"?"0 NODE":globalNodes+" NODE";
+ };
+});
+
+// COUNTDOWN 3-2-1
+function countdown(){
+ return new Promise(resolve=>{
+  const overlay=document.getElementById("countdown");
+  const number=document.getElementById("countNumber");
+  overlay.style.display="flex";
+  let count=3;
+  number.textContent=count;
+
+  const timer=setInterval(()=>{
+   count--;
+   if(count<=0){
+    clearInterval(timer);
+    overlay.style.display="none";
+    resolve();
+   }else{
+    number.textContent=count;
+   }
+  },1000);
+ });
+}
+
+// KIRIM - LOKAL
+document.getElementById("send").onclick=async()=>{
+ if(busy)return;
+
+ const digits=document.getElementById("target").value.replace(/\D/g,"");
+ const error=document.getElementById("numberError");
+
+ if(digits.length<12){
+  error.style.display="block";
+  return;
+ }
+ error.style.display="none";
+
+ if(sender==="Global"){
+  if(globalNodes<=0){
+   alert("GLOBAL NODE HABIS!");
+   return;
+  }
+  globalNodes--;
+  updateNodes();
+  document.querySelector('[data-sender="Global"] small').textContent=
+  globalNodes+" NODE";
+ }
+
+ busy=true;
+ const button=document.getElementById("send");
+ button.disabled=true;
+
+ await countdown();
+
+ const result=document.getElementById("result");
+ const bar=document.getElementById("progress");
+ const title=document.getElementById("resultTitle");
+ const text=document.getElementById("resultText");
+ const percent=document.getElementById("resultPercent");
+
+ result.style.display="block";
+ title.textContent="PROSES SELESAI";
+ text.textContent=selected+" telah selesai diproses secara lokal.";
+ bar.style.width="100%";
+ percent.textContent="100%";
+
+ busy=false;
+ button.disabled=false;
+
+ result.scrollIntoView({behavior:"smooth",block:"center"});
+};
+</script>
+</body>
+</html>
