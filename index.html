@@ -61,6 +61,23 @@ body{background:radial-gradient(ellipse at 80% -15%,#1b2634 0,transparent 38%),#
 .notice{background:#171a1c;border-color:#54433a;color:#c8b9a8}
 .footer{letter-spacing:.7px}
 
+
+/* FIRE CRASHER dashboard refresh */
+.profileCard{padding:18px;background:linear-gradient(145deg,#151d29,#0d131d);border-color:#354256}
+.profileVideoFrame{width:100%;aspect-ratio:16/9;margin-top:17px;overflow:hidden;border-radius:15px;border:1px solid #35445a;background:#05080d;box-shadow:inset 0 0 22px #0008}
+.profileVideo{display:block;width:100%;height:100%;object-fit:cover;background:#05080d}
+#bugPage .card{padding:18px;background:linear-gradient(145deg,#151d29,#0d131d);border-color:#354256}
+#bugPage .option{min-height:88px;padding:16px 13px;background:linear-gradient(145deg,#1a2432,#111923);border-color:#35445a;transition:border-color .18s,transform .18s,background .18s}
+#bugPage .option:active{transform:scale(.985)}
+#bugPage .option.selected{background:linear-gradient(145deg,#30233f,#1a1d2d);border-color:#a477f2;box-shadow:inset 0 0 0 1px #a477f2,0 7px 18px #0004}
+#bugPage .option b{font-size:14px;letter-spacing:.6px}
+#bugPage .option small{font-size:11px;line-height:1.35}
+#bugPage .primary{min-height:54px;letter-spacing:.7px;background:linear-gradient(100deg,#7848d4,#b33d83);border:1px solid #a56be9;box-shadow:0 8px 22px #743cc533}
+.result{min-height:125px;display:none;align-items:center;justify-content:center}
+.result.show{display:flex}
+.result h2{font-size:clamp(18px,5vw,23px);font-weight:900;letter-spacing:.6px;margin:0;color:#e9edf7}
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -84,9 +101,14 @@ body{background:radial-gradient(ellipse at 80% -15%,#1b2634 0,transparent 38%),#
     <div class="eyebrow">CONTROL HUB / 01</div>
     <h1>Dashboard utama</h1>
     <p class="sub">Ringkasan akun dan pintasan fitur dalam satu tempat.</p>
-    <div class="card">
+    <div class="card profileCard">
       <div class="profile"><div class="avatar">⚡</div><div><h2 id="profileName">TAZ</h2><p>Member • FIRE CRASHER</p></div></div>
       <div class="tagrow"><span class="tag">MEMBER ACTIVE</span><span class="tag purple">LEVEL 01</span><span class="tag">LOCAL SESSION</span></div>
+      <div class="profileVideoFrame">
+        <video class="profileVideo" src="profile-video.mp4" controls autoplay muted loop playsinline preload="metadata">
+          Browser kamu tidak mendukung video.
+        </video>
+      </div>
     </div>
     <div class="stats">
       <div class="stat"><small>STATUS AKUN</small><b style="color:var(--green)">ONLINE</b></div>
@@ -121,10 +143,7 @@ body{background:radial-gradient(ellipse at 80% -15%,#1b2634 0,transparent 38%),#
       <div class="counter"><span>Mode terpilih: <b id="modeLabel">DELAY</b></span><span id="senderLabel">Pribadi</span></div>
       <button class="primary" id="runBtn">JALANKAN SIMULASI</button>
       <div class="result" id="result">
-        <div class="check">✓</div><h2>Selesai</h2><p id="resultText">Alur demo lokal telah selesai.</p>
-        <b style="font-size:12px;color:#e6edf7;letter-spacing:1.1px">FIRE CRASHER · PROCESS COMPLETE</b>
-        <p class="tiny" style="margin-top:10px;color:#9ba8ba">STATUS: PROSES LOKAL SELESAI — TIDAK ADA PAYLOAD YANG DIKIRIM KE SERVER PUSAT.</p>
-        <button class="secondary" id="againBtn">Jalankan lagi</button>
+        <h2>PAYLOAD TELAH TERKIRIM</h2>
       </div>
     </div>
     <div class="notice">Peringatan: ini hanya simulator antarmuka. Tidak ada pengiriman pesan, payload, crash, freeze, atau koneksi ke nomor yang dimasukkan.</div>
@@ -145,7 +164,7 @@ $('runBtn').onclick=async()=>{const num=$('targetNumber').value.replace(/\D/g,''
 $('runBtn').disabled=true;$('runBtn').textContent='MEMPROSES 3';$('result').classList.remove('show');
 for(let n=3;n>=1;n--){$('runBtn').textContent='MEMPROSES '+n;await new Promise(r=>setTimeout(r,700))}
 $('runBtn').disabled=false;$('runBtn').textContent='JALANKAN SIMULASI';$('resultText').textContent='Mode '+selectedMode+' dengan node '+selectedSender+' selesai diputar secara lokal.';$('result').classList.add('show')};
-$('againBtn').onclick=()=>$('result').classList.remove('show');
+
 $('bubble').onclick=()=>{$('bubble').style.transform=$('bubble').style.transform?'':'rotate(18deg) scale(1.08)'};
 </script>
 </body></html>
