@@ -63,9 +63,14 @@ body{background:radial-gradient(ellipse at 80% -15%,#1b2634 0,transparent 38%),#
 
 
 /* FIRE CRASHER dashboard refresh */
-.profileCard{padding:18px;background:linear-gradient(145deg,#151d29,#0d131d);border-color:#354256}
-.profileVideoFrame{width:100%;aspect-ratio:16/9;margin-top:17px;overflow:hidden;border-radius:15px;border:1px solid #35445a;background:#05080d;box-shadow:inset 0 0 22px #0008}
-.profileVideo{display:block;width:100%;height:100%;object-fit:cover;background:#05080d}
+.profileCard{position:relative;isolation:isolate;overflow:hidden;min-height:205px;padding:22px;background:#080b12;border-color:#354256;display:flex;align-items:flex-end}
+.profileBackgroundVideo{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;pointer-events:none}
+.profileVideoShade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(5,8,14,.88) 0%,rgba(5,8,14,.52) 52%,rgba(5,8,14,.18) 100%),linear-gradient(0deg,rgba(5,8,14,.82),transparent 72%);pointer-events:none}
+.profileForeground{position:relative;width:100%;min-width:0}
+.profileCard .profile{align-items:center}
+.profileCard .tagrow{margin-top:18px}
+.profileCard .tag{background:rgba(12,18,29,.72);backdrop-filter:blur(7px)}
+@media(max-width:380px){.profileCard{min-height:185px;padding:16px}.profileCard .tag{font-size:9px;padding:5px 7px}}
 #bugPage .card{padding:18px;background:linear-gradient(145deg,#151d29,#0d131d);border-color:#354256}
 #bugPage .option{min-height:88px;padding:16px 13px;background:linear-gradient(145deg,#1a2432,#111923);border-color:#35445a;transition:border-color .18s,transform .18s,background .18s}
 #bugPage .option:active{transform:scale(.985)}
@@ -102,12 +107,11 @@ body{background:radial-gradient(ellipse at 80% -15%,#1b2634 0,transparent 38%),#
     <h1>Dashboard utama</h1>
     <p class="sub">Ringkasan akun dan pintasan fitur dalam satu tempat.</p>
     <div class="card profileCard">
-      <div class="profile"><div class="avatar">⚡</div><div><h2 id="profileName">TAZ</h2><p>Member • FIRE CRASHER</p></div></div>
-      <div class="tagrow"><span class="tag">MEMBER ACTIVE</span><span class="tag purple">LEVEL 01</span><span class="tag">LOCAL SESSION</span></div>
-      <div class="profileVideoFrame">
-        <video class="profileVideo" src="profile-video.mp4" controls autoplay muted loop playsinline preload="metadata">
-          Browser kamu tidak mendukung video.
-        </video>
+      <video class="profileBackgroundVideo" src="profile-video.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <div class="profileVideoShade"></div>
+      <div class="profileForeground">
+        <div class="profile"><div class="avatar">⚡</div><div><h2 id="profileName">TAZ</h2><p>Member • FIRE CRASHER</p></div></div>
+        <div class="tagrow"><span class="tag">MEMBER ACTIVE</span><span class="tag purple">LEVEL 01</span><span class="tag">LOCAL SESSION</span></div>
       </div>
     </div>
     <div class="stats">
